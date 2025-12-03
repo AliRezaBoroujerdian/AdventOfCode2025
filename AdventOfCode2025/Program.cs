@@ -6,29 +6,27 @@ namespace AdventOfCode2025
     {
         static void Main(string[] args)
         {
-            var result = Runner(1, 1).GetAwaiter().GetResult();
+            var result = Runner(3, 2).GetAwaiter().GetResult();
             Console.WriteLine(result);
         }
-
 
 
         static async Task<string> Runner(int day, int part)
         {
             //string input = await Util.ReadFromSite(day);
-            string input = await Util.ReadFromFile(day);
-            //string input = await Util.ReadExampleFromFile(day, part);
-            //string input = await Util.ReadFromSite(day);
+            //string input = await Util.ReadFromFile(day);
+            string input = await Util.ReadExampleFromFile(day, part);
 
-            switch (day, part)
+            return (day, part) switch
             {
-                case (1, 1): return await Day01.Part1(input);
-                case (1, 2): return await Day01.Part1(input);
-                default:
-                    Console.WriteLine("Not implemented yet!");
-                    break;
-            }
-
-            return await Day01.Part2();
+                (1, 1) => await Day01.Part1(input),
+                (1, 2) => await Day01.Part2(input),
+                (2, 1) => await Day02.Part1(input),
+                (2, 2) => await Day02.Part2(input),
+                (3, 1) => await Day03.Part1(input),
+                (3, 2) => await Day03.Part2(input),
+                _ => "Not implemented yet!",
+            };
         }
     }
 }

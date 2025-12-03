@@ -10,38 +10,83 @@ namespace AdventOfCode2025.Days
     {
         public static async Task<string> Part1(string input)
         {
-            
-            string[] lines = input.Split('\n', StringSplitOptions.RemoveEmptyEntries);
+            string[] lines = input.Split("\r\n", StringSplitOptions.RemoveEmptyEntries);
 
-            List<int> listA = [];
-            List<int> listB = [];
+            var numbers = lines
+                                  .Select(x =>
+                                  {
+                                      string s =
+                                          x.StartsWith("L") ? "-" + x[1..] :
+                                          x.StartsWith("R") ? x[1..] :
+                                          x;
 
+                                      return int.TryParse(s, out int num) ? num : 0;
+                                  })
+                                  .ToArray();
 
-            foreach (string line in lines)
+            int position = 50;
+            int hits50 = 0;
+
+            foreach (var number in numbers)
             {
-                var numbers = line.Split("   ");
-                listA.Add(int.Parse(numbers[0]));
-                listB.Add(int.Parse(numbers[1]));
+                position += number % 100;
+
+                if (position < 0 || position > 100)
+                {
+                    if (position < 0)
+                        position = 100 + position;
+                    else
+                        position = position - 100;
+                }
+
+                if (position == 0 || position == 100)
+                    hits50++;
             }
 
-
-            listA.Sort();
-            listB.Sort();
-
-            int sumDistance = 0;
-
-            for (int i = 0; i < listA.Count; i++)
-            {
-                int distance = Math.Abs(listA[i] - listB[i]);
-                sumDistance += distance;
-            }
-
-            return sumDistance.ToString();
+            return hits50.ToString();
         }
 
-        public static async Task<string> Part2()
+        public static async Task<string> Part2(string input)
         {
-            return "test";
+            string[] lines = input.Split("\r\n", StringSplitOptions.RemoveEmptyEntries);
+
+            var numbers = lines
+                                  .Select(x =>
+                                  {
+                                      string s =
+                                          x.StartsWith("L") ? "-" + x[1..] :
+                                          x.StartsWith("R") ? x[1..] :
+                                          x;
+
+                                      return int.TryParse(s, out int num) ? num : 0;
+                                  })
+                                  .ToArray();
+
+            int position = 50;
+            int hits50 = 0;
+
+            foreach (var number in numbers)
+            {
+                if (Math.Abs(number) > 100)
+                    hits50 += Math.Abs(number) / 100;
+
+                position += number % 100;
+
+                if (position < 0 || position > 100)
+                {
+                    hits50++;
+
+                    if (position < 0)
+                        position = 100 + position;
+                    else
+                        position = position - 100;
+                }
+
+                if (position == 0 || position == 100)
+                    hits50++;
+            }
+
+            return hits50.ToString();
         }
     }
 }
